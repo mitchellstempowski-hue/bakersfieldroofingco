@@ -137,6 +137,7 @@
 <h2>Request a roofing quote in Kern County</h2>
 <p><b>How this works:</b> Bakersfield Roofing Co is a coordination service. We take your details, match the job to one independent local roofing provider, and that provider confirms your quote, contract and warranty in writing. You pay the provider — not this website — for the work itself.</p>
 <form class="q" action="https://formspree.io/f/mkjbkebk" method="post">
+<input type="hidden" name="_next" value="https://bakersfieldroofingco.com/thanks.html">
 <fieldset class="step1"><legend>Step 1 — the job and how to reach you</legend>
 <div><label for="q-service">What do you need?<select id="q-service" name="service" required><option value="">Choose a service…</option><option value="Roof replacement">Roof replacement</option><option value="Roof repair">Roof repair</option><option value="Tile roofing">Tile roofing</option><option value="Shingle roofing">Shingle roofing</option><option value="Flat roofing">Flat roofing</option><option value="Roof inspection">Roof inspection</option><option value="Not sure yet">Not sure yet</option></select></label></div>
 <div><label for="q-zip">Property ZIP code<input id="q-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required></label></div>
@@ -193,5 +194,29 @@
 <p class="disc">BakersfieldRoofingCo.com is a roofing coordination service, not a roofing contractor. We do not employ roofing crews or perform roof work. Jobs are fulfilled by independent local roofing providers in Kern County, and your confirmed quote, contract, permit filings and warranty come from the provider assigned to your job. In California, roofing work is performed by holders of a CSLB C-39 Roofing Contractor license. Prices on this site are typical California ranges for guidance only, checked December 2026 — your confirmed price is the one your provider quotes in writing before work begins. We never publish customer reviews or ratings we cannot verify.</p>
 </div></footer>
 <a class="sticky-call" href="tel:+16614517857">Call (661) 451-7857</a>
+<script>
+(function(){
+var forms=document.querySelectorAll('form[action*="formspree.io"]');
+forms.forEach(function(f){
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var btn=f.querySelector('[type="submit"]');
+  if(btn){btn.disabled=true;btn.textContent='Sending\u2026';}
+  var done=function(){
+    var s=document.createElement('div');
+    s.setAttribute('role','status');
+    s.style.cssText='margin-top:16px;padding:16px 18px;border:2px solid #2e7d32;border-radius:10px;background:#eef7f2;color:#1c2430';
+    s.innerHTML='<strong>Thanks \u2014 your request is in.</strong><br>You\u2019ll hear back <strong>within 24 hours</strong> \u2014 that\u2019s the standard we hold every request to, weekends included.';
+    f.style.display='none';
+    f.parentNode.insertBefore(s,f.nextSibling);
+    s.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+   .then(function(r){ if(r.ok){done();} else { f.submit(); } })
+   .catch(function(){ f.submit(); });
+ });
+});
+})();
+</script>
 </body>
 </html>
