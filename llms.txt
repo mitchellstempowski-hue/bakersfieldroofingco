@@ -30,3 +30,7 @@ Bakersfield Roofing Co is a coordination service operated by MS ECOM LLC, not a 
 - [Roofing in Arvin, CA](https://bakersfieldroofingco.com/service-areas/arvin.html)
 - [Roofing in Lamont, CA](https://bakersfieldroofingco.com/service-areas/lamont.html)
 - [Roofing in Tehachapi, CA](https://bakersfieldroofingco.com/service-areas/tehachapi.html)
+
+## Full content
+
+- [Full site content (llms-full.txt)](https://bakersfieldroofingco.com/llms-full.txt): the complete text of every page on this site, for AI crawlers and search engines.
